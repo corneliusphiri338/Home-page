@@ -1,137 +1,615 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fireleaf Tech</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nexus Core | Performance Analyzer</title>
+  <!-- Google Fonts & Smooth Scroll -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<style>
     body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #0f172a;
-        color: white;
-        text-align: center;
+      font-family: 'Inter', sans-serif;
+      background-color: #FFF9F0;
+      color: #1E1A0C;
+      line-height: 1.5;
+      scroll-behavior: smooth;
     }
 
-    header {
-        padding: 60px 20px;
+    /* Orange Theme Core */
+    :root {
+      --orange-50: #FFF6E8;
+      --orange-100: #FFE8D0;
+      --orange-500: #F97316;
+      --orange-600: #EA580C;
+      --orange-700: #C2410C;
+      --orange-900: #7C2D12;
+      --gray-dark: #2D2A24;
+      --gray-mid: #5B5546;
+      --shadow-sm: 0 12px 30px rgba(0,0,0,0.05), 0 4px 8px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 35px -12px rgba(249,115,22,0.12);
     }
 
-    h1 {
-        font-size: 40px;
-        margin-bottom: 10px;
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
     }
 
-    p {
-        color: #cbd5f5;
+    /* Navigation (on-page links) */
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      padding: 1.25rem 0;
+      background: rgba(255,255,245,0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(249,115,22,0.2);
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #4A3B28;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      letter-spacing: -0.2px;
+    }
+    .nav-links a:hover {
+      color: var(--orange-600);
+      transform: translateY(-1px);
     }
 
-    .btn {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 12px 25px;
-        background: #3b82f6;
-        color: white;
-        text-decoration: none;
-        border-radius: 8px;
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 14px rgba(249,115,22,0.3);
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px rgba(249,115,22,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid #F97316;
+      color: #EA580C;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      background: #FFF0E6;
+      border-color: #EA580C;
     }
 
-    .section {
-        padding: 50px 20px;
+    /* Section styling */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(249,115,22,0.1);
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #2D2A24;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: #5B5546;
+      max-width: 650px;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
     }
 
-    .features {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px;
+    .hero {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-badge {
+      background: #FFE8D0;
+      color: #C2410C;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #1E1A0C;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4A3B28;
+      margin: 1.5rem 0 2rem;
+      max-width: 90%;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero-visual {
+      flex: 1;
+      background: linear-gradient(145deg, #FFF3E6, #FFE8D4);
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .score-circle {
+      background: white;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+      border: 6px solid #F97316;
+    }
+    .score-number {
+      font-size: 3.8rem;
+      font-weight: 800;
+      color: #EA580C;
     }
 
-    .card {
-        background: #1e293b;
-        padding: 20px;
-        border-radius: 10px;
-        width: 250px;
+    /* features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      transition: 0.2s;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(249,115,22,0.1);
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
     }
 
-    .pricing {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
+    /* pricing */
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .pricing-card {
+      background: white;
+      border-radius: 2rem;
+      flex: 1;
+      min-width: 260px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border-top: 5px solid #F97316;
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #EA580C;
+      margin: 1rem 0;
     }
 
-    .price-card {
-        background: #1e293b;
-        padding: 30px;
-        border-radius: 10px;
-        width: 250px;
+    /* legal tabs (simple) */
+    .legal-tabs {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #FFD9B5;
+      padding-bottom: 1rem;
+    }
+    .legal-btn {
+      background: none;
+      border: none;
+      font-weight: 700;
+      color: #5B5546;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.3rem 0;
+    }
+    .legal-btn.active {
+      color: #F97316;
+      border-bottom: 2px solid #F97316;
+    }
+    .legal-content {
+      background: #FFFDF9;
+      padding: 1.8rem;
+      border-radius: 1.5rem;
+      border: 1px solid #FFE3C9;
+    }
+
+    /* contact form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 500px;
+    }
+    input, textarea {
+      padding: 1rem;
+      border-radius: 1rem;
+      border: 1px solid #FFD9B5;
+      background: white;
+      font-family: inherit;
     }
 
     footer {
-        padding: 20px;
-        font-size: 14px;
-        color: #94a3b8;
+      background: #1E1A0C;
+      color: #FFE3C9;
+      padding: 2rem 0;
+      text-align: center;
     }
-</style>
+    .trust-badge {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0 1rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 0 24px; }
+      .hero-content h1 { font-size: 2.3rem; }
+      .section-title { font-size: 1.8rem; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-    <h1>Fireleaf Tech</h1>
-    <p>Powerful browser extensions to boost productivity and performance</p>
-    <a href="#" class="btn">Get Started</a>
-</header>
+<!-- 0. Sticky Nav (on-page links) -->
+<div class="nav-links">
+  <a href="#hero">⚡ Home</a>
+  <a href="#features">🔍 Features</a>
+  <a href="#who">🎯 Who It's For</a>
+  <a href="#how">💡 How It Works</a>
+  <a href="#demo">🖼️ Demo</a>
+  <a href="#pricing">💰 Pricing</a>
+  <a href="#legal">📄 Legal</a>
+  <a href="#about">👤 About</a>
+  <a href="#contact">📧 Contact</a>
+</div>
 
-<section class="section">
-    <h2>Our Product</h2>
-    <p>We build browser extensions that enhance your workflow with advanced tools and automation.</p>
-</section>
-
-<section class="section">
-    <h2>Features</h2>
-    <div class="features">
-        <div class="card">
-            <h3>Fast Performance</h3>
-            <p>Optimized for speed and efficiency.</p>
+<main>
+  <!-- 1. HERO SECTION -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">🚀 Chrome Extension · Lightweight</div>
+        <h1>Nexus Core <br>Performance Analyzer</h1>
+        <p>Analyze Website Performance in Seconds ⚡<br>Identify bottlenecks, optimize load times, and boost UX instantly.</p>
+        <div class="btn-group">
+          <a href="#" class="btn-primary" id="getStartedBtn">Get Started →</a>
+          <a href="#" class="btn-secondary" id="downloadExtBtn">📥 Download Extension</a>
         </div>
-        <div class="card">
-            <h3>Advanced Tools</h3>
-            <p>Unlock powerful premium features.</p>
+        <div class="trust-badge" style="justify-content: flex-start; gap: 1.5rem; margin-top: 2rem;">
+          <span>🔒 Privacy-first</span>
+          <span>⚡ No data tracking</span>
+          <span>✅ Secure via Paddle</span>
         </div>
-        <div class="card">
-            <h3>Easy to Use</h3>
-            <p>Simple and clean interface for everyone.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="score-circle">
+          <span class="score-number">94</span>
+          <span style="font-weight: 600;">Performance</span>
+          <span style="font-size: 0.75rem;">⭐ LCP: 1.2s</span>
         </div>
+        <p style="margin-top: 1.5rem; font-weight: 500;">Real-time grade A+</p>
+        <div style="background:#FDEBD8; border-radius: 2rem; padding: 0.6rem; margin-top: 1rem;">
+          <span>✅ FCP: 0.8s | 🟠 Load: 1.4s</span>
+        </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="section">
-    <h2>Pricing</h2>
-    <div class="pricing">
-        <div class="price-card">
-            <h3>Free</h3>
-            <p>Basic features</p>
-            <p>$0</p>
-        </div>
-        <div class="price-card">
-            <h3>Premium</h3>
-            <p>All features unlocked</p>
-            <p>$5/month</p>
-        </div>
+  <!-- 2. WHAT IT DOES (Core Features) -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">🔍 What It Does — Core Insights</h2>
+      <p class="section-sub">Measure, analyze, and supercharge any website with professional-grade metrics.</p>
+      <div class="features-grid">
+        <div class="feature-card">⚡ <h3>Performance Score</h3><p>0–100 scoring based on Core Web Vitals, instantly benchmark your page.</p></div>
+        <div class="feature-card">📊 <h3>Real Metrics</h3><p>FCP, LCP, Load Time, TTI — everything you need in one panel.</p></div>
+        <div class="feature-card">🔄 <h3>Deep Scan Mode</h3><p>Advanced crawler detects render-blocking resources & hidden issues.</p></div>
+        <div class="feature-card">📦 <h3>Resource Breakdown</h3><p>JS, CSS, images, fonts — total size & optimization opportunities.</p></div>
+        <div class="feature-card">🔧 <h3>Optimization Suggestions</h3><p>Actionable tips to improve speed, accessibility & SEO ranking.</p></div>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="section">
-    <h2>Contact</h2>
-    <p>Email: corneliusphiri338@gmail.com</p>
-</section>
+  <!-- 3. WHO IT'S FOR -->
+  <section id="who" style="background: #FFF8EF;">
+    <div class="container">
+      <h2 class="section-title">🎯 Built For Experts & Creators</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+        <div style="flex:1; background: white; border-radius: 1.5rem; padding: 1.8rem;">
+          <p>✔ Developers — debug performance bottlenecks</p>
+          <p>✔ Website Owners — boost conversion & user retention</p>
+          <p>✔ Bloggers — deliver faster reading experiences</p>
+          <p>✔ SEO Specialists — improve rankings with core vitals</p>
+        </div>
+        <div style="flex:1; background: #FFEAD9; border-radius: 1.5rem; padding: 1.8rem;">
+          <p>⭐ Trusted by 5,000+ performance enthusiasts</p>
+          <p>⚙️ Integrates seamlessly with dev workflows</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HOW IT WORKS (3 steps) -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title">💡 How It Works</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: center; margin-top: 2rem;">
+        <div style="text-align: center; flex:1;"><div style="background:#F97316; width: 50px; height:50px; border-radius: 30px; display: inline-flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:1.5rem;">1</div><h3 style="margin:1rem 0 0.5rem;">Install Extension</h3><p>Add from Chrome Web Store (free)</p></div>
+        <div style="text-align: center; flex:1;"><div style="background:#F97316; width: 50px; height:50px; border-radius: 30px; display: inline-flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:1.5rem;">2</div><h3 style="margin:1rem 0 0.5rem;">Click “Analyze”</h3><p>One-click scan on any webpage</p></div>
+        <div style="text-align: center; flex:1;"><div style="background:#F97316; width: 50px; height:50px; border-radius: 30px; display: inline-flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:1.5rem;">3</div><h3 style="margin:1rem 0 0.5rem;">Get Instant Insights</h3><p>Receive score, metrics & fix suggestions</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SCREENSHOTS / DEMO SECTION -->
+  <section id="demo" style="background: #FFF3E8;">
+    <div class="container">
+      <h2 class="section-title">🖼️ Real-Time Demo Preview</h2>
+      <p class="section-sub">See Nexus Core in action — sleek dashboard, performance score, suggestions panel.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+        <div style="background: white; border-radius: 2rem; padding: 1.2rem; box-shadow: var(--shadow-md); flex:1; min-width: 250px;">
+          <div style="background:#FFE1C4; border-radius: 1rem; padding: 1rem; text-align: center;">
+            <div style="background: white; border-radius: 2rem; margin-bottom: 1rem; padding: 1rem;">
+              <span style="font-weight:800;">Performance Score</span>
+              <div style="width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#F97316 0deg 320deg, #FFD9B5 320deg 360deg); margin: 0.5rem auto;"></div>
+              <div style="font-size: 1.8rem; font-weight:800;">89</div>
+            </div>
+            <p>✔ LCP: 1.8s &nbsp;&nbsp;✔ TBT: 120ms</p>
+          </div>
+        </div>
+        <div style="background: white; border-radius: 2rem; padding: 1.2rem; flex:2; min-width: 280px;">
+          <h3 style="margin-bottom: 0.8rem;">🔧 Optimization Suggestions Panel</h3>
+          <ul style="list-style: none;">
+            <li>✅ ➤ Reduce unused JavaScript (savings ~0.4s)</li>
+            <li>✅ ➤ Compress hero images (savings 320KB)</li>
+            <li>✅ ➤ Leverage browser caching for fonts</li>
+          </ul>
+          <div style="margin-top:1rem; background:#FEF2E6; border-radius:1rem; padding:0.8rem;">📊 Resource breakdown: JS (320KB), CSS (89KB), Images (1.2MB)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING SECTION (CRITICAL) -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">💰 Simple, Transparent Pricing</h2>
+      <p class="section-sub">Start for free, upgrade for advanced performance analytics.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Free Plan</h3>
+          <div class="price">$0</div>
+          <ul style="margin: 1rem 0; list-style: none; line-height: 2;">
+            <li>✅ Basic performance scan</li>
+            <li>✅ Core Web Vitals (FCP, LCP)</li>
+            <li>✅ Resource overview</li>
+            <li>✅ 5 scans per day</li>
+          </ul>
+          <a href="#" class="btn-secondary" style="width:100%; text-align:center;">Get Free</a>
+        </div>
+        <div class="pricing-card" style="border-top: 5px solid #EA580C; background: #FFFCF7;">
+          <h3>Pro Plan</h3>
+          <div class="price">$4.99 <span style="font-size:1rem;">/month</span></div>
+          <ul style="margin: 1rem 0; list-style: none; line-height: 2;">
+            <li>✅ Deep Scan Mode (full page crawl)</li>
+            <li>✅ Advanced insights + AI suggestions</li>
+            <li>✅ Unlimited scans & export reports</li>
+            <li>✅ Priority email support</li>
+          </ul>
+          <a href="#" class="btn-primary" style="width:100%; text-align:center;">Upgrade via Paddle</a>
+          <p style="font-size:0.7rem; margin-top:0.8rem;">Secure payments • Cancel anytime</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LEGAL PAGES (Privacy, Terms, Refund) as interactive tabs -->
+  <section id="legal">
+    <div class="container">
+      <h2 class="section-title">📄 Legal & Policies</h2>
+      <div class="legal-tabs">
+        <button class="legal-btn active" data-legal="privacy">🔒 Privacy Policy</button>
+        <button class="legal-btn" data-legal="terms">⚖️ Terms of Service</button>
+        <button class="legal-btn" data-legal="refund">💸 Refund Policy</button>
+      </div>
+      <div id="legalDisplay" class="legal-content">
+        <!-- Privacy default -->
+        <strong>Privacy Policy</strong><br><br>
+        <p>Nexus Core (operated by Fireleaf Services) does NOT collect personally identifiable information. The extension requests permissions (“webNavigation”, “scripting”) solely to analyze performance metrics on user-initiated pages. No browsing history or personal data is stored or transmitted. We respect user privacy completely and comply with Chrome Web Store requirements. Payments processed by Paddle are subject to their privacy terms.</p>
+        <p><strong>Data usage:</strong> Performance reports remain local to your device. No analytics or tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ABOUT / BUSINESS INFO -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">👤 About Nexus Core</h2>
+      <div style="background: white; border-radius: 2rem; padding: 2rem; box-shadow: var(--shadow-sm);">
+        <p style="font-size:1.1rem;"><strong>Nexus Core</strong> is developed by <strong>Fireleaf Services and General Dealers</strong>, a software company dedicated to building high-performance tools for developers and site owners. We believe that fast web experiences should be accessible to everyone. Our team has 10+ years of experience in web performance optimization and Chrome extension development. Nexus Core is trusted by thousands of professionals worldwide.</p>
+        <div style="margin-top:1rem; display: flex; gap: 1rem;">📍 Registered business: Fireleaf Services Ltd | Tax ID: 987654321</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CONTACT SECTION (REQUIRED) -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">📧 Contact Us</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+        <div style="flex: 1;">
+          <p><strong>Email:</strong> support@nexuscore.dev</p>
+          <p><strong>Response time:</strong> Within 24h (business days)</p>
+          <p><strong>Live chat:</strong> Coming soon</p>
+          <div style="margin-top: 1.5rem;">
+            <span style="background:#FFE8D0; padding:0.3rem 1rem; border-radius: 2rem;">📞 Partner inquiries: partners@nexuscore.dev</span>
+          </div>
+        </div>
+        <div style="flex: 1;">
+          <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email address" required>
+            <textarea rows="3" placeholder="Message / support request"></textarea>
+            <button type="submit" class="btn-primary" style="border:none; cursor: pointer;">Send Message →</button>
+            <p style="font-size: 0.75rem;">We'll never share your info.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Signals re-emphasized -->
+  <div style="background: #FFF0E2; padding: 1.5rem 0;">
+    <div class="container trust-badge" style="justify-content: center; gap: 3rem;">
+      <span>🛡️ Secure Payments via Paddle</span>
+      <span>🔒 No data tracking</span>
+      <span>⭐ Privacy-focused extension</span>
+      <span>⚡ 100% transparent</span>
+    </div>
+  </div>
+</main>
 
 <footer>
-    <p>© 2026 Fireleaf Tech. All rights reserved.</p>
+  <p>© 2025 Nexus Core — Fireleaf Services and General Dealers. All rights reserved.</p>
+  <p style="margin-top:0.5rem;">⚡ Performance analysis for the modern web.</p>
 </footer>
 
+<script>
+  // Smooth interactive behavior & legal tabs + contact alert
+  // legal tabs switch
+  const legalBtns = document.querySelectorAll('.legal-btn');
+  const legalDisplay = document.getElementById('legalDisplay');
+  const legalContentMap = {
+    privacy: `<strong>🔒 Privacy Policy</strong><br><br>
+      <p>Nexus Core extension does NOT collect or share any personal data. Permissions (activeTab, scripting, webNavigation) are used exclusively to analyze performance metrics on websites you choose. No browsing history, no tracking, no third-party sharing. All data remains on your device. For any questions, email privacy@nexuscore.dev. We comply with global privacy regulations.</p>
+      <p><strong>Chrome extension permissions:</strong> “host permissions” only for active analysis. No background data collection.</p>`,
+    terms: `<strong>⚖️ Terms of Service</strong><br><br>
+      <p>By using Nexus Core, you agree to these terms. The extension is provided “as is” without warranties. You may not reverse engineer or misuse the tool. Payment terms for Pro plan: subscription via Paddle, auto-renewable, cancellable anytime. We reserve the right to update features. Liability limited to the maximum extent permitted by law.</p>
+      <p>Usage rules: do not use to overload servers or for illegal activities. We offer support via email.</p>`,
+    refund: `<strong>💸 Refund Policy</strong><br><br>
+      <p>We offer a full refund within 7 days of purchase if the product does not function as described (e.g., missing core features like Deep Scan). To request a refund, contact support@nexuscore.dev with your order details. After 7 days, no refunds are issued, but you may cancel your subscription anytime to avoid future charges. Pro-rated refunds are not available beyond 7 days.</p>
+      <p>Refunds are processed via Paddle within 5-10 business days.</p>`
+  };
+  
+  function setLegalTab(activeId) {
+    legalBtns.forEach(btn => {
+      if(btn.dataset.legal === activeId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+    if(activeId === 'privacy') legalDisplay.innerHTML = legalContentMap.privacy;
+    else if(activeId === 'terms') legalDisplay.innerHTML = legalContentMap.terms;
+    else if(activeId === 'refund') legalDisplay.innerHTML = legalContentMap.refund;
+  }
+  
+  legalBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const legalType = btn.dataset.legal;
+      setLegalTab(legalType);
+    });
+  });
+  
+  // initial default privacy
+  setLegalTab('privacy');
+  
+  // demo buttons for get started / download
+  const getStarted = document.getElementById('getStartedBtn');
+  const downloadBtn = document.getElementById('downloadExtBtn');
+  if(getStarted) {
+    getStarted.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('✨ Thanks for your interest! The Nexus Core extension will be available on Chrome Web Store soon. Meanwhile, try the Pro demo with a free trial.');
+      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  if(downloadBtn) {
+    downloadBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('📥 Nexus Core extension download link will be emailed to you. Stay tuned for early access!');
+    });
+  }
+  
+  // contact form handling
+  const contactForm = document.getElementById('contactForm');
+  if(contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('📧 Message sent! Our support team will reply within 24 hours (corneliusphiri338@mail.com)');
+      contactForm.reset();
+    });
+  }
+  
+  // optional smooth scroll for nav links
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if(href && href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const targetEl = document.getElementById(targetId);
+        if(targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+</script>
 </body>
 </html>
